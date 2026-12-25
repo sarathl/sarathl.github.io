@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="post">
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% for t in page.tags %} <span class="tag">{{ t }}</span>{% endfor %}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.link %}{% assign host = page.link | split: "/" %}<a class="source" href="{{ page.link }}">↗ {{ host[2] | remove: "www." }}</a>{% endif %}
+  {{ content }}
+  <p class="back">{% if page.nav == "til" %}<a href="{{ '/til/' | relative_url }}">← everything I've learnt</a>{% else %}<a href="{{ '/blog/' | relative_url }}">← all posts</a>{% endif %}</p>
+</article>

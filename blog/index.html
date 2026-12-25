@@ -1,0 +1,12 @@
+---
+layout: default
+title: Blog
+nav: blog
+---
+<h1>Blog</h1>
+{% if site.posts.size == 0 %}{% include post-list.html posts=site.posts %}{% endif %}
+{% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for y in years %}
+<h3 class="year">{{ y.name }}</h3>
+{% include post-list.html posts=y.items %}
+{% endfor %}

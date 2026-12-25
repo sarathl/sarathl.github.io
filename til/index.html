@@ -1,0 +1,22 @@
+---
+layout: default
+title: Today I learnt
+nav: til
+---
+{% assign entries = site.til | sort: "date" | reverse %}
+<h1>today i learnt</h1>
+<p>stuff i found interesting, and what i took from them. Subscribe via <a href="{{ '/feed/til.xml' | relative_url }}">RSS</a>.{% if entries.size > 0 %} <span class="scribble">{{ entries.size }} so far</span>{% endif %}</p>
+{% if entries.size == 0 %}{% include post-list.html posts=entries %}{% endif %}
+{% assign months = entries | group_by_exp: "e", "e.date | date: '%B %Y'" %}
+{% for m in months %}
+<h3 class="year">{{ m.name }}</h3>
+{% for e in m.items %}{% assign words = e.content | strip_html | number_of_words %}
+<article class="til">
+  <time datetime="{{ e.date | date_to_xmlschema }}">{{ e.date | date: "%-d %b" }}</time>
+  <div>
+    <h2><a href="{{ e.url | relative_url }}">{{ e.title }}</a>{% if e.favourite %} <span class="star" title="a favourite">★</span>{% endif %}</h2>
+    {% if words > 100 %}{{ e.excerpt }}<p><a href="{{ e.url | relative_url }}">keep reading →</a></p>{% else %}{{ e.content }}{% endif %}
+    {% if e.tags.size > 0 %}<p class="foot">{% for t in e.tags %} <span class="tag">{{ t }}</span>{% endfor %}</p>{% endif %}
+  </div>
+</article>
+{% endfor %}{% endfor %}

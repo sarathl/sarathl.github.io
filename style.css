@@ -1,238 +1,85 @@
-body {
-    font-family: sans-serif;
-    margin: 0;
-    color: #333;
+:root { --paper:#fbf7ef; --ink:#23201c; --muted:#6f675b; --accent:#c2410c; --line:#e8e0d0; --card:#fff; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.65 Inter, system-ui, sans-serif; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 48px 24px 64px; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+img { max-width: 100%; height: auto; }
+
+header.site { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:56px; }
+.logo { font-family: Fraunces, serif; font-weight:600; font-size:20px; text-decoration:none; }
+header.site nav a { margin-left: 18px; color: var(--muted); text-decoration:none; font-size:15px; }
+header.site nav a:first-child { margin-left: 0; }
+header.site nav a:hover, header.site nav a.on { color: var(--ink); }
+header.site nav a.on { text-decoration: underline; text-decoration-color: var(--accent); }
+
+h1 { font-family: Fraunces, serif; font-weight:400; font-size: 44px; line-height:1.15; margin:0 0 20px; letter-spacing:-0.01em; }
+h2.label { font-family: Fraunces, serif; font-weight:600; font-size: 14px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 56px 0 16px; }
+.lead { font-family: Fraunces, serif; font-weight: 300; font-size: 18.7px; line-height: 1.4; margin: 0; text-wrap: balance; }
+h2.label a { text-decoration: none; }
+.scribble { font-family: Caveat, cursive; color: var(--accent); font-size: 22px; transform: rotate(-3deg); display:inline-block; }
+
+.posts { list-style:none; padding:0; margin:0; }
+.posts li { display:grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.posts li.empty { display:block; color: var(--muted); }
+.posts time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; padding-top: 2px; }
+.tag { font-size: 12px; color: var(--muted); border:1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-left: 4px; white-space: nowrap; }
+.star { color: var(--accent); }
+h3.year { font-family: Fraunces, serif; font-weight:400; color: var(--muted); margin: 32px 0 4px; }
+
+.projects { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { display:block; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; text-decoration:none; transition: transform .15s; }
+.card:hover { transform: rotate(-0.6deg) translateY(-2px); color: var(--ink); }
+.card .thumb { height: 140px; border-radius:6px; margin-bottom: 12px; background: #fff center/contain no-repeat; }
+.card .thumb.tape { background:#171512; }
+.card .thumb.tape svg { display:block; width:100%; height:100%; }
+.card .thumb.term { background:#23201c; color:#fbf7ef; font: 13px/1.4 ui-monospace, monospace; padding: 10px; }
+.card b { display:block; font-family: Fraunces, serif; font-size:18px; }
+.card span { color: var(--muted); font-size: 14px; }
+
+.project { margin-bottom: 40px; scroll-margin-top: 24px; }
+.project h2 { font-family: Fraunces, serif; font-weight:600; font-size: 24px; margin: 0 0 4px; }
+.project .sub { color: var(--muted); margin-top: 0; }
+.project img { border:1px solid var(--line); border-radius: 8px; }
+
+.post h1 { font-size: 38px; }
+.post .meta { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.post h2 { font-family: Fraunces, serif; font-weight:600; font-size: 24px; margin-top: 40px; }
+.post blockquote { margin: 24px 0; padding-left: 18px; border-left: 3px solid var(--accent); color: var(--muted); }
+.post pre, .til pre { background:#23201c; color:#fbf7ef; padding: 14px 16px; border-radius: 8px; overflow-x:auto; font-size: 14px; }
+.post code { font-size: .9em; }
+.post .back { margin-top: 48px; }
+
+.job { margin-bottom: 28px; }
+.job summary { cursor: pointer; }
+.job h3 { display:inline; font-family: Fraunces, serif; font-weight:600; font-size: 20px; }
+.job .role { color: var(--muted); margin: 2px 0 0; }
+.job ul { margin-top: 10px; }
+.job li { margin-bottom: 6px; }
+
+footer.site { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display:flex; justify-content:flex-end; flex-wrap:wrap; gap: 8px; }
+
+@media (max-width: 560px) {
+  .projects { grid-template-columns: 1fr; }
+  h1 { font-size: 34px; }
+  .lead { font-size: 17px; }
+  .posts li { grid-template-columns: 1fr; gap: 0; }
 }
 
-.container {
-    width: 80%;
-    margin: 0 auto;
-    overflow: hidden; /* Clear floats */
-}
+.til { display:grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px dashed var(--line); }
+.til time { color: var(--muted); font-size: 14px; padding-top: 4px; }
+.til h2 { font-family: Fraunces, serif; font-weight:600; font-size: 21px; line-height:1.3; margin: 0 0 6px; }
+.til h2 a { text-decoration: none; }
+.til p { margin: 0 0 8px; }
+.til .foot .tag:first-child { margin-left: 0; }
+.source { color: var(--accent); font-size: 14px; text-decoration: none; margin-right: 6px; }
+.source:hover { text-decoration: underline; }
+@media (max-width: 560px) { .til { grid-template-columns: 1fr; gap: 0; } }
 
-header {
-    background: #fff;
-    padding: 20px 0;
-    border-bottom: 1px solid #eee;
-}
-
-header .name {
-    float: left;
-    font-size: 2em; /* Approximation from image */
-    color: #2c3e50; /* Dark blue/grey from image */
-    margin: 0;
-}
-
-header nav {
-    float: right;
-}
-
-header nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-header nav ul li {
-    display: inline;
-    margin-left: 20px;
-    margin-top: 10px; /* To align better with name */
-    float: left; /* Keep items on one line */
-}
-
-header nav ul li a {
-    text-decoration: none;
-    color: #3498db; /* Blue color from image */
-    font-size: 1.1em;
-}
-
-.section {
-    padding: 40px 0;
-    border-bottom: 1px solid #eee;
-}
-
-.section h2 {
-    color: #2c3e50;
-    margin-top: 0;
-}
-
-footer {
-    background: #2c3e50;
-    color: #fff;
-    text-align: center;
-    padding: 20px 0;
-    margin-top: 20px;
-}
-
-/* Project Section Styling */
-.project {
-    margin-bottom: 30px; /* Adds space between projects */
-    border: 1px solid #ddd; /* Optional: adds a light border around each project */
-    border-radius: 5px; /* Optional: rounds the corners of the border */
-    padding: 15px;
-}
-
-.project details summary {
-    cursor: pointer;
-    padding: 10px;
-    background-color: #f9f9f9; /* Light background for the summary */
-    border-radius: 3px;
-    outline: none; /* Removes the default focus outline which can be distracting */
-    display: block; /* Added: Ensures summary takes full width for clicking, consistent with .job */
-}
-
-.project details summary h3 {
-    margin: 0 0 5px 0; /* Adjust spacing for the headline within summary */
-    color: #333; /* Ensure headline color is consistent */
-    font-size: 1.4em;
-}
-
-.project details summary p {
-    margin: 0;
-    font-weight: normal;
-    font-size: 1em;
-    color: #555;
-}
-
-.project details[open] summary {
-    border-bottom: 1px solid #eee;
-    margin-bottom: 10px;
-}
-
-.project details ul {
-    list-style-type: disc; /* Or 'circle', 'square', etc. */
-    margin-left: 20px; /* Indent the list items */
-    padding-left: 20px; /* Add padding for the list itself */
-    margin-top: 10px;
-}
-
-.project details ul li {
-    margin-bottom: 8px; /* Space out list items */
-    line-height: 1.6;
-}
-
-/* Optional: Style the default arrow/marker for details/summary */
-.project details summary::marker {
-    /* You can try to style this, but browser support varies. */
-    /* For more control, you might hide it and use a custom pseudo-element. */
-}
-
-.project details summary:hover {
-    background-color: #f0f0f0; /* Slight hover effect for summary */
-}
-
-/* Career Section Styling */
-.job {
-    margin-bottom: 30px;
-}
-
-.job-header {
-    display: flex; /* Aligns company name and dates on the same line */
-    justify-content: space-between; /* Pushes company name to left, dates to right */
-    align-items: baseline; /* Aligns them nicely on their baselines */
-    margin-bottom: 5px;
-}
-
-.job-header h3 {
-    margin: 0;
-    color: #2c3e50; /* Same as section titles for consistency */
-    font-size: 1.5em;
-}
-
-.job-title {
-    margin: 0 0 10px 0;
-    font-weight: bold;
-    color: #333;
-    font-size: 1.1em;
-}
-
-.job ul {
-    list-style-type: circle; /* Using circles as per the image */
-    margin-left: 20px;
-    padding-left: 15px;
-}
-
-.job ul li {
-    margin-bottom: 8px;
-    line-height: 1.6;
-    color: #444; /* Slightly lighter than main text for bullets */
-}
-
-.job details summary {
-    cursor: pointer;
-    padding: 10px;
-    background-color: #f9f9f9; /* Light background for the summary */
-    border-radius: 3px;
-    outline: none; /* Removes the default focus outline */
-    display: block; /* Ensures summary takes full width for clicking */
-}
-
-.job details summary:hover {
-    background-color: #f0f0f0; /* Slight hover effect */
-}
-
-.job details[open] summary {
-    border-bottom: 1px solid #eee;
-    margin-bottom: 10px;
-}
-
-/* Adjustments for job-header and job-title within summary */
-.job details summary .job-header h3 {
-    font-size: 1.3em; /* Slightly smaller if needed inside summary */
-}
-
-.job details summary .job-title {
-    font-size: 1.0em; /* Slightly smaller if needed inside summary */
-    margin-bottom: 0; /* Remove bottom margin if it's the last item in summary */
-}
-
-/* Ensure list styling is consistent */
-.job details ul {
-    list-style-type: circle;
-    margin-left: 20px;
-    padding-left: 15px;
-    margin-top: 10px; /* Add some space above the list when open */
-}
-
-.job details ul li {
-    margin-bottom: 8px;
-    line-height: 1.6;
-    color: #444;
-}
-
-.job details summary .job-summary-tech {
-    font-size: 0.9em;
-    color: #555;
-    margin-top: 5px; /* Add a little space above this line */
-    margin-bottom: 0; /* Remove bottom margin if it's the last item in summary */
-    font-style: italic;
-}
-
-.footer-links {
-    margin-top: 10px;
-}
-
-.footer-links a {
-    color: #fff; /* White color to match the footer text */
-    text-decoration: none;
-    margin: 0 10px; /* Space out the links */
-}
-
-.footer-links a:hover {
-    text-decoration: underline;
-}
-
-.resume-link {
-    margin-top: 5px;
-    margin-bottom: 20px; /* Add some space before the first job entry */
-    font-size: 1em;
-}
-
-.resume-link a {
-    color: #3498db; /* Using the same blue as header links */
-    text-decoration: none;
-}
-
-.resume-link a:hover {
-    text-decoration: underline;
-} 
+main a:has(> img) { cursor: zoom-in; }
+dialog.zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
+dialog.zoom::backdrop { background: rgba(35,32,28,.75); }
+.zoom .pan { width: 100%; height: 100%; display: flex; overflow: auto; }
+.zoom img { margin: auto; flex: none; max-width: 94vw; max-height: 94vh; border-radius: 8px; background: #fff; cursor: zoom-in; }
+.zoom.big img { max-width: none; max-height: none; cursor: zoom-out; }
+.zoom button { position: absolute; top: 14px; right: 22px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 24px; line-height: 1; cursor: pointer; }

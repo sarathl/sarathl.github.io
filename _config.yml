@@ -1,0 +1,23 @@
+title: sarath lavu
+url: https://sarathl.github.io
+author: Sarath Lavu
+timezone: Asia/Kolkata
+permalink: /blog/:year/:title/
+plugins:
+  - jekyll-feed
+exclude:
+  - CLAUDE.md
+  - preview.sh
+  - my_venv
+collections:
+  til:
+    output: true
+    permalink: /til/:title/
+feed:
+  collections:
+    - til
+defaults:
+  - scope: { type: til }
+    values: { layout: post, nav: til }
+  - scope: { type: posts }
+    values: { layout: post, nav: blog }

@@ -1,77 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Sarath Lavu</title>
-    <link rel="stylesheet" href="../style.css">
-</head>
-<body>
-    <header>
-        <div class="container">
-            <h1 class="name">Sarath Lavu</h1>
-            <nav>
-                <ul>
-                    <li><a href="../#about">About</a></li>
-                    <li><a href="./">Projects</a></li>
-                    <li><a href="../#experience">Experience</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+---
+layout: default
+title: Projects
+nav: projects
+---
+<h1>Projects</h1>
+<p>What i do when i'm not working.</p>
 
-    <section class="container section">
-        <h2>Projects</h2>
+<div class="project" id="aadu-gajala">
+  <h2><a href="https://aadu-gajala.vercel.app/">Aadu Gajala Aadu</a></h2>
+  <p class="sub">a daily Telugu song guessing game. 50k+ impressions</p>
+</div>
 
-        <div class="project">
-            <details>
-                <summary>
-                    <h3><a href="https://dontaskcricinfo.streamlit.app/" target="_blank" rel="noopener noreferrer">Ask IPL Stats</a> - A question answering system for IPL data</h3>
-                    <p>Built an end-to-end text to SQL pipeline for IPL statistics data using LLMs. Ask any question about IPL statistics in english and get the relevant data.</p>
-                </summary>
-                <ul>
-                    <li>Developed ETL pipelines to get ball by ball IPL data from <a href="https://cricsheet.org/downloads/" target="_blank" rel="noopener noreferrer">cricsheet</a>, cricinfo API.</li>
-                    <li>Implemented a classifier model to filter out unrelated questions before passing to LLM.</li>
-                    <li>Built a natural language to sql pipeline using Gemini LLMs to convert the relevant questions into sql queries and fetch required data.</li>
-                    <li>Optimized the pipeline using caching to reduce repeated calls to LLM for similar questions.</li>
-                    <li>Enhanced the pipeline by adding NER tagging to extract the player/team names from the questions to enable fetching data for wrongly spelt names.</li>
-                </ul>
-            </details>
-        </div>
+<div class="project" id="ask-ipl-stats">
+  <h2><a href="https://dontaskcricinfo.streamlit.app/">Ask IPL Stats</a></h2>
+  <p class="sub">i hated espn's ask cricinfo. so, built this. ask your ipl questions in natural language and get the data.</p>
+  <ul>
+    <li>got the ball-by-ball ipl data from <a href="https://cricsheet.org/downloads/">cricsheet</a> and cricinfo API.</li>
+    <li>a cheap classifier to filter out unrelated questions</li>
+    <li>a text2sql pipeline using Gemini</li>
+    <li>caching to avoid repeat llm calls for similar questions</li>
+    <li>ner tagging to pull player/team names out of questions, so misspelt names still work.</li>
+  </ul>
+</div>
 
-        <div class="project">
-            <details>
-                <summary>
-                    <h3><a href="ap_place_names_suffixes/ap_suffixes_map.html" target="_blank" rel="noopener noreferrer">AP place name suffixes map</a> - Interactive map of Andhra Pradesh place name suffixes</h3>
-                    <p>An interactive visualization showing the distribution and patterns of place name suffixes across Andhra Pradesh districts and regions.</p>
-                </summary>
-                Just a fun way to see the distribution of place name suffixes across the state of Andhra Pradesh. Static image is available <a href="ap_place_names_suffixes/ap_suffixes_map.png" target="_blank" rel="noopener noreferrer">here</a>.
+<div class="project" id="ap-suffixes">
+  <h2><a href="ap_place_names_suffixes/ap_suffixes_map.html">AP place-name suffixes</a></h2>
+  <p class="sub">An interactive map of place-name suffixes across Andhra Pradesh.</p>
+  <p>Just a fun way to see how -palli, -puram, -peta and friends are spread across the state. <a href="ap_place_names_suffixes/ap_suffixes_map.png">Static image</a>.</p>
+  <a href="ap_place_names_suffixes/ap_suffixes_map.png"><img src="ap_place_names_suffixes/ap_suffixes_map.png" width="4245" height="3544" alt="Map of Andhra Pradesh coloured by place-name suffix" loading="lazy"></a>
+</div>
 
-            </details>
-        </div>
-
-        <div class="project">
-            <details>
-                <summary>
-                    <h3><a href="tg_place_names_suffixes/tg_suffixes_map.html" target="_blank" rel="noopener noreferrer">TG place name suffixes map</a> - Interactive map of Telangana place name suffixes</h3>
-                    <p>A companion to the AP map — showing the distribution of place name suffixes across Telangana, including TG-distinctive families like <em>thanda</em>, <em>gudem</em>, and <em>bad</em>.</p>
-                </summary>
-                Same idea as the AP map, applied to Telangana's 12,000+ Gram Panchayats. Colors for suffixes that exist in both states (palli, puram, peta, uru) match the AP map so the two are comparable side by side. Per-suffix static plots are in the <a href="tg_place_names_suffixes/plots/" target="_blank" rel="noopener noreferrer">plots folder</a>.
-
-            </details>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Sarath Lavu</p>
-            <div class="footer-links">
-                 <a href="https://www.linkedin.com/in/sarath-lavu/" target="_blank" rel="noopener noreferrer">LinkedIn</a> | 
-                 <a href="https://github.com/sarathl" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-        </div>
-    </footer>
-</body>
-</html>
-
-
+<div class="project" id="tg-suffixes">
+  <h2><a href="tg_place_names_suffixes/tg_suffixes_map.html">TG place-name suffixes</a></h2>
+  <p class="sub">The Telangana companion, including TG-distinctive families like <em>thanda</em>, <em>gudem</em> and <em>bad</em>.</p>
+  <p>Same idea as the AP map, applied to Telangana's 12,000+ Gram Panchayats. Suffixes that exist in both states (palli, puram, peta, uru) use the same colours, so the two maps compare side by side. <a href="tg_place_names_suffixes/tg_suffixes_map.png">Static image</a>, and per-suffix plots are in the <a href="tg_place_names_suffixes/plots/">plots folder</a>.</p>
+  <a href="tg_place_names_suffixes/tg_suffixes_map.png"><img src="tg_place_names_suffixes/tg_suffixes_map.png" width="3381" height="3414" alt="Map of Telangana coloured by place-name suffix" loading="lazy"></a>
+</div>

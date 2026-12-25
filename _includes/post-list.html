@@ -1,0 +1,7 @@
+<ul class="posts">
+  {% for post in include.posts %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.favourite %} <span class="star" title="a favourite">★</span>{% endif %}{% for t in post.tags %} <span class="tag">{{ t }}</span>{% endfor %}</span></li>
+  {% else %}
+  <li class="empty">Nothing here yet. Soon.</li>
+  {% endfor %}
+</ul>

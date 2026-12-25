@@ -2,3 +2,14 @@
 .ipynb_checkpoints
 .venv
 .vscode
+.env
+_site
+
+# Needed on this machine only, not by the site
+.claude/
+my_venv/
+CLAUDE.md
+preview.sh
+
+# Drafts: a post stays private until its file name starts with a date
+_posts/[!0-9]*
